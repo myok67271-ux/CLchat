@@ -1,0 +1,91 @@
+
+
+<!doctype html>
+<html lang="my">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CL Chat</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #0f172a;
+        color: #f8fafc;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+      }
+      header {
+        padding: 14px 16px;
+        background: #1e293b;
+        font-weight: 700;
+        border-bottom: 1px solid #334155;
+      }
+      main {
+        flex: 1;
+        padding: 16px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .msg {
+        max-width: 80%;
+        padding: 10px 14px;
+        border-radius: 14px;
+        background: #2563eb;
+        align-self: flex-end;
+      }
+      form {
+        display: flex;
+        gap: 8px;
+        padding: 12px;
+        background: #1e293b;
+        border-top: 1px solid #334155;
+      }
+      input {
+        flex: 1;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid #475569;
+        background: #0f172a;
+        color: #fff;
+      }
+      button {
+        padding: 10px 16px;
+        border-radius: 10px;
+        border: 0;
+        background: #22c55e;
+        color: #052e16;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <header>CL Chat — Couple Private Space</header>
+    <main id="chat">
+      <div class="msg">မင်္ဂလာပါ။ CL Chat အဆင်သင့်ဖြစ်ပါပြီ။</div>
+    </main>
+    <form id="form">
+      <input id="input" placeholder="မက်ဆေ့ချ် ရိုက်ပါ..." autocomplete="off" />
+      <button type="submit">ပို့</button>
+    </form>
+    <script>
+      const form = document.getElementById("form");
+      const input = document.getElementById("input");
+      const chat = document.getElementById("chat");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        const div = document.createElement("div");
+        div.className = "msg";
+        div.textContent = text;
+        chat.appendChild(div);
+        input.value = "";
+        chat.scrollTop = chat.scrollHeight;
+      });
+    </script>
+  </body>
+</html>
